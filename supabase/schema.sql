@@ -6,6 +6,7 @@ create table if not exists public.categories (
   name text not null check (char_length(name) between 1 and 80),
   description text not null default '',
   image_url text,
+  image_urls text[] not null default '{}',
   active boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
@@ -26,14 +27,34 @@ create table if not exists public.site_settings (
   hero_image_url text,
   about_image_url text,
   whatsapp_number text not null default '',
+  contact_phone text not null default '',
+  contact_email text not null default '',
+  contact_address text not null default '',
+  contact_note text not null default '',
+  social_instagram text not null default '',
+  social_facebook text not null default '',
+  social_tiktok text not null default '',
+  social_youtube text not null default '',
   updated_at timestamptz not null default now()
 );
 alter table public.site_settings add column if not exists about_image_url text;
+alter table public.products add column if not exists image_urls text[] not null default '{}';
+alter table public.site_settings add column if not exists contact_phone text not null default '';
+alter table public.site_settings add column if not exists contact_email text not null default '';
+alter table public.site_settings add column if not exists contact_address text not null default '';
+alter table public.site_settings add column if not exists contact_note text not null default '';
+alter table public.site_settings add column if not exists social_instagram text not null default '';
+alter table public.site_settings add column if not exists social_facebook text not null default '';
+alter table public.site_settings add column if not exists social_tiktok text not null default '';
+alter table public.site_settings add column if not exists social_youtube text not null default '';
 insert into public.site_settings(id) values (1) on conflict (id) do nothing;
 
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.site_settings enable row level security;
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.products, public.site_settings to anon, authenticated;
+grant insert, update, delete on public.categories, public.products, public.site_settings to authenticated;
 drop policy if exists "Public can read active categories" on public.categories;
 drop policy if exists "Admins manage categories" on public.categories;
 drop policy if exists "Public can read active products" on public.products;

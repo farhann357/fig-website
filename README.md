@@ -1,11 +1,11 @@
 # FIG Website
 
-Static, one-page FIG food brand site with a Supabase-backed admin at `/admin.html`. Product/category records, site settings, authentication, and uploaded pictures all use Supabase. No other database is used. There are no prices in the menu.
+Static, one-page FIG food brand site with a Supabase-backed admin at `/admin.html`. Product/category records, site settings, authentication, and uploaded pictures all use Supabase. No other database is used. There are no prices in the menu. Products support multiple pictures and open a details gallery with a WhatsApp enquiry link. Footer contact details and optional social links are managed in admin; social icons only appear when their links are set.
 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql).
+2. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql). If you already ran an earlier version of the schema, run the updated file again to add product galleries, contact fields, and social links.
 3. In Supabase **Authentication → Users**, create the admin user. In that user's **App Metadata**, set `role` to `admin` (app metadata is trusted; user-editable metadata is not).
 4. Copy the Project URL and anon/public key from **Project Settings → API** into [`supabase/config.js`](supabase/config.js).
 5. In **Authentication → URL Configuration**, add your local development URL and the deployed Vercel URL to the allowed redirect URLs.
